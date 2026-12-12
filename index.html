@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Absensi XII TJKT 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1527;--side:#0b1020;--card:#18203a;--line:#27304d;--tx:#e8ecf6;--mu:#8e98b5;--g:#22c55e;--b:#3b82f6;--y:#f59e0b;--r:#ef4444}
+*{box-sizing:border-box;margin:0}
+body{font:14px/1.5 Inter,system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+button,input,select{font:inherit;color:inherit}
+.mu{color:var(--mu)}.hide{display:none!important}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+aside{background:var(--side);padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px;border-right:1px solid var(--line)}
+.brand{font-weight:700;font-size:18px;display:flex;gap:10px;align-items:center;padding:0 8px 18px}
+.brand i{background:var(--g);color:#06210f;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-style:normal}
+.nav{background:none;border:0;text-align:left;padding:10px 12px;border-radius:10px;color:var(--mu);cursor:pointer}
+.nav.on{background:var(--g);color:#06210f;font-weight:600}
+.nav:hover:not(.on){background:var(--card);color:var(--tx)}
+main{padding:20px 28px;min-width:0}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.top h2{flex:1;font-size:22px}
+.burger{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid{display:grid;gap:16px;margin-bottom:16px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.g2{grid-template-columns:2fr 1fr}
+.stat b{display:block;font-size:30px;line-height:1.2}
+.stat:nth-child(2){background:var(--g);color:#06210f;border:0}.stat:nth-child(2) .mu{color:#0b3a1c}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bar .sp{flex:1}
+h3{font-size:16px;margin-bottom:10px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mu);font-weight:500}th[data-k]{cursor:pointer}
+input,select{background:#0f1527;border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+input:disabled{opacity:.4}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.btn{background:var(--line);border:0;padding:8px 14px;border-radius:9px;cursor:pointer}
+.btn.p{background:var(--g);color:#06210f;font-weight:600}
+.bd{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600}
+.hadir{background:#22c55e26;color:#4ade80}.sakit{background:#3b82f626;color:#60a5fa}.izin{background:#f59e0b26;color:#fbbf24}.alpa{background:#ef444426;color:#f87171}
+.sm{display:flex;justify-content:space-between;align-items:center}.sm b{font-size:22px}
+.low{color:#f87171;font-weight:600}
+a.nm{color:var(--g);text-decoration:none}
+details{margin-top:12px}summary{cursor:pointer;color:var(--mu)}
+ol.li{columns:2;padding-left:20px;margin-top:8px}
+dialog{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:14px;padding:20px;width:min(460px,92vw)}
+dialog::backdrop{background:#0009}
+.lg{min-height:100vh;display:grid;place-items:center}
+.lg form{width:min(380px,92vw);display:grid;gap:12px}
+.lg label{display:grid;gap:4px;color:var(--mu)}
+.err{color:#f87171;min-height:20px}
+#toast{position:fixed;right:20px;bottom:20px;background:var(--g);color:#06210f;padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:9}
+#toast.on{opacity:1}#toast.er{background:var(--r);color:#fff}
+.cv{position:relative;height:260px}
+@media(max-width:860px){.app{grid-template-columns:1fr}aside{position:fixed;z-index:5;width:232px;transform:translateX(-100%);transition:.2s}aside.open{transform:none}.burger{display:inline-block}.g2{grid-template-columns:1fr}main{padding:16px}ol.li{columns:1}}
+@media print{aside,.top,.noprint{display:none!important}body{background:#fff;color:#000}.card{border:0;background:#fff}.app{display:block}th,td{border-color:#ccc;color:#000}.mu{color:#444}main{padding:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+
+<div id="login" class="lg hide"><form id="lf" class="card">
+<h2>Absensi XII TJKT 2</h2><p class="mu">Masuk sebagai admin</p>
+<label>Email<input id="em" type="email" required autocomplete="username"></label>
+<label>Password<input id="pw" type="password" required autocomplete="current-password"></label>
+<button class="btn p">Masuk</button><p id="le" class="err"></p></form></div>
+
+<div id="app" class="app hide">
+<aside id="side"><div class="brand"><i>A</i>Absensi</div>
+<button class="nav" data-v="dash">🏠 Dashboard</button>
+<button class="nav" data-v="inp">📝 Input Absensi</button>
+<button class="nav" data-v="har">📅 Rekap Harian</button>
+<button class="nav" data-v="sem">📊 Rekap Semester</button>
+<button class="nav" data-v="sis">👥 Daftar Siswa</button>
+<button class="nav" id="out" style="margin-top:auto">🚪 Keluar</button></aside>
+<main>
+<div class="top"><button class="btn burger" id="bg" aria-label="Menu">☰</button><h2 id="ttl"></h2><span class="mu" id="usr"></span></div>
+
+<section id="v-dash" class="view">
+<div class="grid g4" id="stats"></div><p class="mu" id="lastd" style="margin:-6px 0 16px"></p>
+<div class="grid g2"><div class="card"><h3>Kehadiran per bulan (%)</h3><div class="cv"><canvas id="c1"></canvas></div></div>
+<div class="card"><h3>Perbandingan status</h3><div class="cv"><canvas id="c2"></canvas></div></div></div></section>
+
+<section id="v-inp" class="view hide"><div class="card">
+<div class="bar"><input type="date" id="id"><button class="btn p" id="allH">✓ Semua hadir</button>
+<select id="bs"><option value="hadir">Hadir</option><option value="sakit">Sakit</option><option value="izin">Izin</option><option value="alpa">Alpa</option></select>
+<button class="btn" id="bap">Tandai yang dipilih</button><span class="sp"></span><button class="btn p" id="sv">Simpan absensi</button></div>
+<p class="mu" id="inote"></p>
+<div class="tw"><table><thead><tr><th><input type="checkbox" id="ca" aria-label="Pilih semua"></th><th>No</th><th>Nama</th><th>Status</th><th>Alasan</th></tr></thead><tbody id="ib"></tbody></table></div></div></section>
+
+<section id="v-har" class="view hide">
+<div class="bar noprint"><input type="date" id="hd"><span class="sp"></span><button class="btn" id="hc">Ekspor CSV</button><button class="btn" onclick="print()">Cetak</button></div>
+<h3 id="ht"></h3><div class="grid g4" id="hs"></div>
+<div class="card"><h3>Siswa tidak masuk</h3><div class="tw"><table><thead><tr><th>Nama</th><th>Status</th><th>Alasan</th></tr></thead><tbody id="hb"></tbody></table></div>
+<details><summary>Siswa hadir (<span id="hhc">0</span>)</summary><ol class="li" id="hh"></ol></details></div></section>
+
+<section id="v-sem" class="view hide"><div class="card">
+<div class="bar noprint"><select id="sm"><option value="1">Semester 1 (Jan-Jun 2027)</option><option value="2">Semester 2 (Jul-Des 2027)</option></select>
+<input id="sq" placeholder="Cari nama..."><span class="sp"></span><button class="btn" id="sc">Ekspor CSV</button><button class="btn" onclick="print()">Cetak</button></div>
+<h3 id="stt"></h3>
+<div class="tw"><table><thead><tr><th>No</th><th data-k="name">Nama</th><th data-k="hadir">Hadir</th><th data-k="sakit">Sakit</th><th data-k="izin">Izin</th><th data-k="alpa">Alpa</th><th data-k="total">Total hari</th><th data-k="pct">Kehadiran</th></tr></thead><tbody id="smb"></tbody></table></div>
+<p class="mu noprint" style="margin-top:10px">Klik nama untuk melihat tanggal tidak masuk. Merah = kehadiran di bawah 75%.</p></div></section>
+
+<section id="v-sis" class="view hide"><div class="card">
+<div class="bar"><input id="nn" placeholder="Nama siswa baru"><button class="btn p" id="ad">Tambah siswa</button></div>
+<div class="tw"><table><thead><tr><th>Nama</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="sb"></tbody></table></div></div></section>
+</main></div>
+
+<dialog id="dl"><h3 id="dt"></h3><div id="dc"></div><div class="bar" style="margin:14px 0 0"><span class="sp"></span><button class="btn" onclick="dl.close()">Tutup</button></div></dialog>
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+// ====== GANTI 2 BARIS INI DENGAN MILIKMU (dari Supabase > Connect) ======
+const SUPABASE_URL = "https://qebbamgnqsdvadsjpkjh.supabase.co/rest/v1/";
+const SUPABASE_ANON_KEY = "qebbamgnqsdvadsjpkjh";
+// =========================================================================
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const Y = 2027, ST = ['hadir','sakit','izin','alpa'], LB = {hadir:'Hadir',sakit:'Sakit',izin:'Izin',alpa:'Alpa'};
+const MON = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const T = {dash:'Dashboard',inp:'Input Absensi',har:'Rekap Harian',sem:'Rekap Semester',sis:'Daftar Siswa'};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+const fd = d => new Date(d + 'T00:00').toLocaleDateString('id-ID', {weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const bd = s => `<span class="bd ${s}">${LB[s]}</span>`;
+let students = [], charts = {}, cur = [], semView = [], sem = {rows:[], att:[], key:'name', dir:1};
+
+function toast(m, e) { const t = $('#toast'); t.textContent = m; t.className = 'on' + (e ? ' er' : ''); setTimeout(() => t.className = '', 3000); }
+async function all(f) { let o = [], i = 0; for (;;) { const {data, error} = await f().range(i, i + 999); if (error) throw error; o = o.concat(data); if (data.length < 1000) return o; i += 1000; } }
+function csv(name, rows) { const t = rows.map(r => r.map(c => '"' + String(c ?? '').replace(/"/g, '""') + '"').join(',')).join('\n'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + t], {type:'text/csv'})); a.download = name; a.click(); }
+function mk(id, cfg) { charts[id]?.destroy(); charts[id] = new Chart($('#' + id), cfg); }
+Chart.defaults.color = '#8e98b5'; Chart.defaults.borderColor = '#27304d'; Chart.defaults.maintainAspectRatio = false;
+
+// ---------- Login ----------
+async function init() {
+  const {data:{session}} = await db.auth.getSession();
+  session ? enter(session) : showLogin();
+  db.auth.onAuthStateChange((_, s) => { if (!s) showLogin(); });
+}
+function showLogin() { $('#app').classList.add('hide'); $('#login').classList.remove('hide'); }
+$('#lf').onsubmit = async e => {
+  e.preventDefault(); $('#le').textContent = '';
+  const {data, error} = await db.auth.signInWithPassword({email:$('#em').value.trim(), password:$('#pw').value});
+  if (error) return $('#le').textContent = 'Email atau password salah. Periksa lagi lalu coba masuk.';
+  $('#pw').value = ''; enter(data.session);
+};
+$('#out').onclick = () => db.auth.signOut();
+async function enter(s) {
+  $('#login').classList.add('hide'); $('#app').classList.remove('hide'); $('#usr').textContent = s.user.email;
+  try { await loadStudents(); } catch (e) { toast(e.message, 1); }
+  go('dash');
+}
+async function loadStudents() { const {data, error} = await db.from('students').select('*').order('name'); if (error) throw error; students = data; }
+
+// ---------- Navigasi ----------
+async function go(v) {
+  $$('.view').forEach(e => e.classList.toggle('hide', e.id !== 'v-' + v));
+  $$('.nav[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  $('#ttl').textContent = T[v]; $('#side').classList.remove('open');
+  try { await V[v](); } catch (e) { toast(e.message, 1); }
+}
+$$('.nav[data-v]').forEach(b => b.onclick = () => go(b.dataset.v));
+$('#bg').onclick = () => $('#side').classList.toggle('open');
+
+const V = {
+  // ----- Dashboard -----
+  async dash() {
+    const r = await all(() => db.from('attendance').select('attendance_date,status').gte('attendance_date', Y + '-01-01').lte('attendance_date', Y + '-12-31'));
+    const act = students.filter(s => s.is_active).length, last = r.reduce((m, x) => x.attendance_date > m ? x.attendance_date : m, '');
+    const ld = r.filter(x => x.attendance_date === last), c = k => ld.filter(x => x.status === k).length;
+    const tot = {}; ST.forEach(k => tot[k] = r.filter(x => x.status === k).length);
+    $('#stats').innerHTML = [['Siswa aktif', act], ['Hadir', c('hadir')], ['Tidak hadir', ld.length - c('hadir')], ['Kehadiran ' + Y, r.length ? Math.round(tot.hadir / r.length * 100) + '%' : '-']]
+      .map(([a, b]) => `<div class="card stat"><span class="mu">${a}</span><b>${b}</b></div>`).join('');
+    $('#lastd').textContent = last ? 'Data terakhir: ' + fd(last) : 'Belum ada data absensi tahun ' + Y + '. Mulai dari menu Input Absensi.';
+    const pm = MON.map((_, m) => { const x = r.filter(a => +a.attendance_date.slice(5, 7) === m + 1); return x.length ? Math.round(x.filter(a => a.status === 'hadir').length / x.length * 100) : null; });
+    mk('c1', {type:'line', data:{labels:MON, datasets:[{data:pm, borderColor:'#22c55e', backgroundColor:'#22c55e26', fill:true, tension:.4, spanGaps:true}]}, options:{plugins:{legend:{display:false}}, scales:{y:{min:0, max:100}}}});
+    mk('c2', {type:'doughnut', data:{labels:ST.map(k => LB[k]), datasets:[{data:ST.map(k => tot[k]), backgroundColor:['#22c55e', '#3b82f6', '#f59e0b', '#ef4444'], borderWidth:0}]}, options:{cutout:'65%', plugins:{legend:{position:'bottom'}}}});
+  },
+  // ----- Input harian -----
+  async inp() {
+    const d = $('#id').value, r = await all(() => db.from('attendance').select('*').eq('attendance_date', d)), m = {};
+    r.forEach(x => m[x.student_id] = x);
+    $('#ib').innerHTML = students.filter(s => s.is_active).map((s, i) => {
+      const x = m[s.id] || {status:'hadir', reason:''};
+      return `<tr data-id="${s.id}"><td><input type="checkbox" class="ck" aria-label="Pilih ${esc(s.name)}"></td><td>${i + 1}</td><td>${esc(s.name)}</td><td><select class="sl">${ST.map(k => `<option value="${k}" ${k === x.status ? 'selected' : ''}>${LB[k]}</option>`).join('')}</select></td><td><input class="rs" value="${esc(x.reason)}" placeholder="Alasan" ${x.status === 'hadir' ? 'disabled' : ''}></td></tr>`;
+    }).join('');
+    $('#ca').checked = false;
+    $('#inote').textContent = r.length ? 'Tanggal ini sudah pernah disimpan. Perubahan akan menimpa data lama.' : 'Semua siswa otomatis Hadir. Ubah hanya yang tidak masuk.';
+  },
+  // ----- Rekap harian -----
+  async har() {
+    const d = $('#hd').value, r = await all(() => db.from('attendance').select('*').eq('attendance_date', d));
+    const nm = Object.fromEntries(students.map(s => [s.id, s.name]));
+    cur = r.map(x => ({...x, name:nm[x.student_id] || '?'})).sort((a, b) => a.name.localeCompare(b.name));
+    const ab = cur.filter(x => x.status !== 'hadir'), hd = cur.filter(x => x.status === 'hadir');
+    $('#ht').textContent = d ? fd(d) : '';
+    $('#hs').innerHTML = ST.map(k => `<div class="card sm">${bd(k)}<b>${cur.filter(x => x.status === k).length}</b></div>`).join('');
+    $('#hb').innerHTML = !cur.length ? '<tr><td colspan="3" class="mu">Belum ada absensi pada tanggal ini. Isi lewat menu Input Absensi.</td></tr>'
+      : !ab.length ? '<tr><td colspan="3" class="mu">Semua siswa hadir.</td></tr>'
+      : ab.map(x => `<tr><td>${esc(x.name)}</td><td>${bd(x.status)}</td><td style="white-space:normal">${esc(x.reason) || '<span class="mu">Tanpa keterangan</span>'}</td></tr>`).join('');
+    $('#hh').innerHTML = hd.map(x => `<li>${esc(x.name)}</li>`).join(''); $('#hhc').textContent = hd.length;
+  },
+  // ----- Rekap semester -----
+  async sem() {
+    const s = +$('#sm').value, a = s === 1 ? [Y + '-01-01', Y + '-06-30'] : [Y + '-07-01', Y + '-12-31'];
+    $('#stt').textContent = $('#sm').selectedOptions[0].textContent + ' - XII TJKT 2';
+    sem.att = await all(() => db.from('attendance').select('student_id,attendance_date,status,reason').gte('attendance_date', a[0]).lte('attendance_date', a[1]).order('attendance_date'));
+    sem.rows = students.filter(s => s.is_active).map(s => {
+      const x = sem.att.filter(a => a.student_id === s.id), o = {id:s.id, name:s.name};
+      ST.forEach(k => o[k] = x.filter(a => a.status === k).length);
+      o.total = x.length; o.pct = x.length ? Math.round(o.hadir / x.length * 1000) / 10 : null; return o;
+    });
+    drawSem();
+  },
+  // ----- Siswa -----
+  sis() {
+    $('#sb').innerHTML = students.map(s => `<tr><td>${esc(s.name)}</td><td>${s.is_active ? 'Aktif' : 'Nonaktif'}</td><td><button class="btn" data-a="ed" data-id="${s.id}">Ubah nama</button> <button class="btn" data-a="tg" data-id="${s.id}">${s.is_active ? 'Nonaktifkan' : 'Aktifkan'}</button></td></tr>`).join('');
+  }
+};
+
+// ---------- Input: aksi massal & simpan ----------
+function setRows(st, onlyChecked) {
+  $$('#ib tr').filter(tr => !onlyChecked || tr.querySelector('.ck').checked).forEach(tr => {
+    tr.querySelector('.sl').value = st; const rs = tr.querySelector('.rs'); rs.disabled = st === 'hadir'; if (st === 'hadir') rs.value = '';
+  });
+}
+$('#id').onchange = () => go('inp');
+$('#allH').onclick = () => setRows('hadir');
+$('#bap').onclick = () => $$('#ib .ck:checked').length ? setRows($('#bs').value, true) : toast('Centang siswa dulu', 1);
+$('#ca').onchange = e => $$('#ib .ck').forEach(c => c.checked = e.target.checked);
+$('#ib').onchange = e => { if (e.target.classList.contains('sl')) { const rs = e.target.closest('tr').querySelector('.rs'); rs.disabled = e.target.value === 'hadir'; if (rs.disabled) rs.value = ''; else rs.focus(); } };
+$('#sv').onclick = async () => {
+  const d = $('#id').value; if (!d) return toast('Pilih tanggal dulu', 1);
+  const dow = new Date(d + 'T00:00').getDay();
+  if ((dow === 0 || dow === 6) && !confirm('Tanggal ini jatuh di akhir pekan. Tetap simpan?')) return;
+  const rows = [];
+  for (const tr of $$('#ib tr')) {
+    const st = tr.querySelector('.sl').value, rs = tr.querySelector('.rs').value.trim();
+    if ((st === 'sakit' || st === 'izin') && !rs) { tr.querySelector('.rs').focus(); return toast('Isi alasan untuk siswa Sakit atau Izin', 1); }
+    rows.push({student_id:tr.dataset.id, attendance_date:d, status:st, reason:st === 'hadir' ? null : rs || null, updated_at:new Date().toISOString()});
+  }
+  const {error} = await db.from('attendance').upsert(rows, {onConflict:'student_id,attendance_date'});
+  error ? toast(error.message, 1) : toast('Absensi tersimpan');
+};
+
+// ---------- Harian: ekspor ----------
+$('#hd').onchange = () => go('har');
+$('#hc').onclick = () => csv('rekap-harian-' + $('#hd').value + '.csv', [['Nama', 'Status', 'Alasan'], ...cur.map(x => [x.name, LB[x.status], x.reason])]);
+
+// ---------- Semester: tabel, urut, detail, ekspor ----------
+function drawSem() {
+  const q = $('#sq').value.toLowerCase(), k = sem.key;
+  semView = sem.rows.filter(x => x.name.toLowerCase().includes(q)).sort((a, b) => (k === 'name' ? a.name.localeCompare(b.name) : (a[k] ?? -1) - (b[k] ?? -1)) * sem.dir);
+  $('#smb').innerHTML = semView.map((x, i) => `<tr><td>${i + 1}</td><td><a href="#" class="nm" data-id="${x.id}">${esc(x.name)}</a></td>${ST.map(s => `<td>${x[s]}</td>`).join('')}<td>${x.total}</td><td class="${x.pct !== null && x.pct < 75 ? 'low' : ''}">${x.pct === null ? '-' : x.pct + '%'}</td></tr>`).join('');
+}
+$('#sm').onchange = () => go('sem'); $('#sq').oninput = drawSem;
+$$('th[data-k]').forEach(th => th.onclick = () => { sem.dir = sem.key === th.dataset.k ? -sem.dir : 1; sem.key = th.dataset.k; drawSem(); });
+$('#smb').onclick = e => {
+  const a = e.target.closest('a.nm'); if (!a) return; e.preventDefault();
+  const x = sem.att.filter(r => r.student_id === a.dataset.id && r.status !== 'hadir');
+  $('#dt').textContent = a.textContent;
+  $('#dc').innerHTML = x.length ? `<div class="tw"><table>${x.map(r => `<tr><td>${r.attendance_date.split('-').reverse().join('/')}</td><td>${bd(r.status)}</td><td style="white-space:normal">${esc(r.reason) || '-'}</td></tr>`).join('')}</table></div>` : '<p class="mu">Tidak ada catatan tidak masuk di semester ini.</p>';
+  $('#dl').showModal();
+};
+$('#sc').onclick = () => csv('rekap-semester-' + $('#sm').value + '-' + Y + '.csv', [['Nama', 'Hadir', 'Sakit', 'Izin', 'Alpa', 'Total hari', 'Kehadiran %'], ...semView.map(x => [x.name, x.hadir, x.sakit, x.izin, x.alpa, x.total, x.pct ?? ''])]);
+
+// ---------- Daftar siswa ----------
+$('#ad').onclick = async () => {
+  const n = $('#nn').value.trim(); if (!n) return toast('Isi nama siswa dulu', 1);
+  const {error} = await db.from('students').insert({name:n}); if (error) return toast(error.message, 1);
+  $('#nn').value = ''; await loadStudents(); V.sis(); toast('Siswa ditambahkan');
+};
+$('#sb').onclick = async e => {
+  const b = e.target.closest('button'); if (!b) return; const s = students.find(x => x.id === b.dataset.id); let patch;
+  if (b.dataset.a === 'ed') { const n = prompt('Nama baru:', s.name); if (!n || !n.trim()) return; patch = {name:n.trim()}; } else patch = {is_active:!s.is_active};
+  const {error} = await db.from('students').update(patch).eq('id', s.id); if (error) return toast(error.message, 1);
+  await loadStudents(); V.sis(); toast('Perubahan tersimpan');
+};
+
+$('#id').value = $('#hd').value = today();
+init();
+</script></body></html>
