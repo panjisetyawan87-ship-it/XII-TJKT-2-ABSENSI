@@ -141,8 +141,8 @@ async function init() {
 function showLogin() { $('#app').classList.add('hide'); $('#login').classList.remove('hide'); }
 $('#lf').onsubmit = async e => {
   e.preventDefault(); $('#le').textContent = '';
-  const {data, error} = await db.auth.signInWithPassword({email:$('#em').value.trim(), password:$('#pw').value});
-  if (error) return $('#le').textContent = 'Email atau password salah. Periksa lagi lalu coba masuk.';
+    const {data, error} = await db.auth.signInWithPassword({email:$('#em').value.trim(), password:$('#pw').value});
+  if (error) return $('#le').textContent = 'Gagal masuk: ' + error.message;
   $('#pw').value = ''; enter(data.session);
 };
 $('#out').onclick = () => db.auth.signOut();
